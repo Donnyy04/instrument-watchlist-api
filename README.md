@@ -17,7 +17,7 @@ dotnet build
 dotnet run --project Watchlist.Api --launch-profile http
 ```
 
-The API listens on **http://localhost:PORT** (the exact URL is printed in the console when it starts).
+The API listens on **http://localhost:5144** (the exact URL is printed in the console when it starts).
 
 ## Running the tests
 
@@ -77,12 +77,12 @@ It covers:
 | 16 | `targetTotal=5000` (larger than every pair) | AAPL + MSFT, `200` |
 | 17–20 | Missing / zero / negative / non-numeric `targetTotal` | `400` |
 
-Equivalent `curl` examples (replace `PORT`):
+Equivalent `curl` examples (replace `5144`):
 
 ```bash
-curl -i -X POST http://localhost:PORT/watchlist-items -H "Content-Type: application/json" -d "{\"symbol\":\"msft\",\"targetPrice\":120}"
-curl -i http://localhost:PORT/watchlist-items
-curl -i "http://localhost:PORT/watchlist-items/best-pair?targetTotal=155"
+curl -i -X POST http://localhost:5144/watchlist-items -H "Content-Type: application/json" -d "{\"symbol\":\"msft\",\"targetPrice\":120}"
+curl -i http://localhost:5144/watchlist-items
+curl -i "http://localhost:5144/watchlist-items/best-pair?targetTotal=155"
 ```
 
 ## Best-pair logic
@@ -133,6 +133,7 @@ Watchlist.Api/
 ├── Validation/GreaterThanZeroAttribute.cs
 ├── Program.cs
 └── Watchlist.Api.http                        Verification requests
+|__ Watchlist.Tests/                              xUnit unit tests
 ```
 
 ## Issue encountered
@@ -143,7 +144,6 @@ I confirmed both SDKs with `dotnet --list-sdks`, created the project targeting `
 
 ## What I would improve with more time
 
-- Unit tests for `BestPairFinder` (all spec examples, ties, fewer than two items, overflow) and integration tests for the endpoints using `WebApplicationFactory`.
 - Persistent storage (for example, EF Core with SQLite or SQL Server) behind the existing repository interface.
 - Symbol format validation (allowed characters) and checking the length after trimming.
 - An interactive API documentation UI (for example, Scalar or Swagger UI) along side Watchlist.Api.http file that includes some tests.
@@ -160,3 +160,4 @@ I confirmed both SDKs with `dotnet --list-sdks`, created the project targeting `
 - **.NET 10 SDK** and the `dotnet` CLI.
 - **Git** and **GitHub**.
 - **Claude AI**: used as an AI development assistant. It guided me through the project structure and helped me to do the in-memory collection and README text, and explained the design choices. It also helped me with creating some manual tests. I reviewed every file, ran and tested all endpoints myself using the requests in `Watchlist.Api.http`, and I can explain all of the code.
+- **xUnit** and Visual Studio **Test Explorer**: unit testing.
