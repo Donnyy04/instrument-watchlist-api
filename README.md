@@ -19,6 +19,14 @@ dotnet run --project Watchlist.Api --launch-profile http
 
 The API listens on **http://localhost:PORT** (the exact URL is printed in the console when it starts).
 
+## Running the tests
+
+```bash
+dotnet test
+```
+
+The `Watchlist.Tests` project (xUnit) covers the best-pair logic (every example from the spec, ties, fewer than two items, the same item never used twice, overflow safety, and that the watchlist is not modified), case-insensitive duplicate detection and ordering in the repository, and the validation rules.
+
 ## Endpoints
 
 | Method | Route | Success | Errors |
@@ -138,7 +146,8 @@ I confirmed both SDKs with `dotnet --list-sdks`, created the project targeting `
 - Unit tests for `BestPairFinder` (all spec examples, ties, fewer than two items, overflow) and integration tests for the endpoints using `WebApplicationFactory`.
 - Persistent storage (for example, EF Core with SQLite or SQL Server) behind the existing repository interface.
 - Symbol format validation (allowed characters) and checking the length after trimming.
-- An interactive API documentation UI (for example, Scalar or Swagger UI) along side Watchlist.Api.http file that includes some tests .
+- An interactive API documentation UI (for example, Scalar or Swagger UI) along side Watchlist.Api.http file that includes some tests.
+- Split into Domain / Application / Infrastructure / API projects (Clean Architecture) if the API grows; the current folders already follow those boundaries.
 
 ## Known limitations
 
