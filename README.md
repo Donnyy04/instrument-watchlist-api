@@ -159,5 +159,5 @@ I confirmed both SDKs with `dotnet --list-sdks`, created the project targeting `
 - **Visual Studio 2026**: IDE, project templates, and the built-in HTTP client (`.http` files) for manual testing.
 - **.NET 10 SDK** and the `dotnet` CLI.
 - **Git** and **GitHub**.
-- **Claude AI**: used as an AI development assistant. It guided me through the project structure and helped me to do the in-memory collection and README text, and explained the design choices. It also helped me with creating some manual tests. I reviewed every file, ran and tested all endpoints myself using the requests in `Watchlist.Api.http`, and I can explain all of the code.
+- **Claude AI**: used as an AI development assistant. It guided me through the project structure and helped me to do the in-memory collection and README text, and explained the design choices. It also helped me with creating some manual tests and the unit tests. I reviewed every file, ran and tested all endpoints myself using the requests in `Watchlist.Api.http`, and I can explain all of the code.
 - **xUnit** and Visual Studio **Test Explorer**: unit testing.
