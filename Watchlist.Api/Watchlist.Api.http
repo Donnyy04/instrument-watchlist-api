@@ -1,0 +1,105 @@
+@Watchlist.Api_HostAddress = http://localhost:5144
+
+### 1. List (empty at start) -> 200 []
+GET {{Watchlist.Api_HostAddress}}/watchlist-items
+
+### 2. Add valid item -> 201
+POST {{Watchlist.Api_HostAddress}}/watchlist-items
+Content-Type: application/json
+
+{ "symbol": "msft", "targetPrice": 120, "note": "Watch for earnings" }
+
+### 3. Duplicate, different casing -> 409
+POST {{Watchlist.Api_HostAddress}}/watchlist-items
+Content-Type: application/json
+
+{ "symbol": "MsFt", "targetPrice": 100 }
+
+### 4. Missing symbol -> 400
+POST {{Watchlist.Api_HostAddress}}/watchlist-items
+Content-Type: application/json
+
+{ "targetPrice": 50 }
+
+### 5. Whitespace-only symbol -> 400
+POST {{Watchlist.Api_HostAddress}}/watchlist-items
+Content-Type: application/json
+
+{ "symbol": "   ", "targetPrice": 50 }
+
+### 6. Symbol longer than 10 characters -> 400
+POST {{Watchlist.Api_HostAddress}}/watchlist-items
+Content-Type: application/json
+
+{ "symbol": "ABCDEFGHIJK", "targetPrice": 50 }
+
+### 7. Zero target price -> 400
+POST {{Watchlist.Api_HostAddress}}/watchlist-items
+Content-Type: application/json
+
+{ "symbol": "AAPL", "targetPrice": 0 }
+
+### 8. Negative target price -> 400
+POST {{Watchlist.Api_HostAddress}}/watchlist-items
+Content-Type: application/json
+
+{ "symbol": "AAPL", "targetPrice": -5 }
+
+### 9. Note longer than 250 characters (251) -> 400
+POST {{Watchlist.Api_HostAddress}}/watchlist-items
+Content-Type: application/json
+
+{ "symbol": "AAPL", "targetPrice": 80, "note": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" }
+
+### 10. Missing target price -> 400
+POST {{Watchlist.Api_HostAddress}}/watchlist-items
+Content-Type: application/json
+
+{ "symbol": "AAPL" }
+
+### 11. Seed the rest of the spec's example data -> 201 each
+POST {{Watchlist.Api_HostAddress}}/watchlist-items
+Content-Type: application/json
+
+{ "symbol": "AAPL", "targetPrice": 80 }
+
+###
+POST {{Watchlist.Api_HostAddress}}/watchlist-items
+Content-Type: application/json
+
+{ "symbol": "NVDA", "targetPrice": 70 }
+
+###
+POST {{Watchlist.Api_HostAddress}}/watchlist-items
+Content-Type: application/json
+
+{ "symbol": "IBM", "targetPrice": 30 }
+
+### 12. List all -> 200, 4 items sorted by symbol
+GET {{Watchlist.Api_HostAddress}}/watchlist-items
+
+### ---------- Best pair (run after the seed requests above) ----------
+
+### 13. Exact match -> AAPL + MSFT, 200
+GET {{Watchlist.Api_HostAddress}}/watchlist-items/best-pair?targetTotal=200
+
+### 14. Closest match -> AAPL + NVDA, 150 (also a hidden tie with IBM + MSFT)
+GET {{Watchlist.Api_HostAddress}}/watchlist-items/best-pair?targetTotal=155
+
+### 15. No matching pair -> 200, items [], combinedTargetPrice null
+GET {{Watchlist.Api_HostAddress}}/watchlist-items/best-pair?targetTotal=90
+
+### 16. Very large total -> AAPL + MSFT, 200
+GET {{Watchlist.Api_HostAddress}}/watchlist-items/best-pair?targetTotal=5000
+
+### 17. Missing targetTotal -> 400
+GET {{Watchlist.Api_HostAddress}}/watchlist-items/best-pair
+
+### 18. Zero targetTotal -> 400
+GET {{Watchlist.Api_HostAddress}}/watchlist-items/best-pair?targetTotal=0
+
+### 19. Negative targetTotal -> 400
+GET {{Watchlist.Api_HostAddress}}/watchlist-items/best-pair?targetTotal=-10
+
+### 20. Not a number -> 400
+GET {{Watchlist.Api_HostAddress}}/watchlist-items/best-pair?targetTotal=abc
